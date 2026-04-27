@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hato Master Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <audio id="sonido-click" src="https://assets.mixkit.co/active_storage/sfx/1006/1006-preview.mp3"></audio>
+
+    <button id="btn-admin-toggle" onclick="abrirLogin()">👤 PANEL</button>
+    <div id="cart-float" onclick="abrirCarrito()">🛒 <span id="cart-count">0</span></div>
+
+    <header>
+        <h1 id="display-nombre-rest">EL GRAN HATO</h1>
+        <div class="redes-header">
+            <a id="link-facebook" href="#" target="_blank" style="display:none;"><i class="fab fa-facebook-f"></i></a>
+            <a id="link-instagram" href="#" target="_blank" style="display:none;"><i class="fab fa-instagram"></i></a>
+            <a id="link-tiktok" href="#" target="_blank" style="display:none;"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <div style="margin-top:15px;"><b id="valor-tasa" style="background:white; color:black; padding:5px 15px; border-radius:8px;">Tasa: -- Bs.</b></div>
+    </header>
+
+    <div class="buscador-container">
+        <input type="text" id="buscar-cliente" class="buscador-input" placeholder="🔍 ¿Qué busca, pariente?" onkeyup="filtrarTodo()">
+    </div>
+
+    <nav class="tabs-cliente" id="categorias-bar"></nav>
+
+    <div id="modal-login" class="modal">
+        <div class="modal-content">
+            <span style="float:right; cursor:pointer; font-size:30px; color:red;" onclick="cerrarModal('modal-login')">&times;</span>
+            <div id="auth-login-view">
+                <h2 style="text-align:center; color:var(--naranja)">ENTRAR</h2>
+                <input type="text" id="login-id" placeholder="Usuario o Email">
+                <input type="password" id="login-pass" placeholder="Contraseña">
+                <div style="background:#eee; padding:15px; text-align:center; border-radius:10px; margin:10px 0;">
+                    <p style="margin:0;">Seguridad: <b id="captcha-pregunta"></b></p>
+                    <input type="number" id="captcha-respuesta" placeholder="Resultado">
+                </div>
+                <button class="btn-llanero" onclick="iniciarSesion()">ENTRAR</button>
+                <p style="text-align:center; margin-top:15px;">¿Nuevo? <span style="color:var(--naranja); cursor:pointer; font-weight:bold;" onclick="toggleAuth(true)">Regístrate</span></p>
+            </div>
+
+            <div id="auth-register-view" style="display:none;">
+                <h2 style="text-align:center; color:var(--naranja)">REGISTRO</h2>
+                <input type="password" id="reg-master-key" placeholder="LLAVE MAESTRA">
+                <input type="text" id="reg-user" placeholder="Usuario">
+                <input type="email" id="reg-email" placeholder="Correo">
+                <input type="password" id="reg-pass" placeholder="Clave">
+                <button class="btn-llanero" onclick="registrarUsuario()">CREAR CUENTA</button>
+                <p style="text-align:center; margin-top:15px;"><span onclick="toggleAuth(false)" style="cursor:pointer;">Volver</span></p>
+            </div>
+
+            <div id="auth-logged-in" style="display:none; text-align:center;">
+                <h2>SESIÓN ACTIVA</h2>
+                <button class="btn-llanero" onclick="irAlPanel()">ABRIR PANEL</button>
+                <button class="btn-llanero" style="background:#666; margin-top:15px;" onclick="cerrarSesion()">SALIR</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-panel" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:var(--fondo); z-index:3000; overflow-y:auto; padding:20px;">
+        <button onclick="cerrarAdmin()" style="float:right; background:red; color:white; padding:10px; border-radius:8px;">CERRAR X</button>
+        <h2 style="color:var(--oro)">CONFIGURACIÓN</h2>
+
+        <div style="display:flex; gap:8px; margin-bottom:20px;">
+            <button class="nav-tab active" onclick="switchTab(event, 'tab-datos')">DATOS</button>
+            <button class="nav-tab" onclick="switchTab(event, 'tab-comidas')">PRODUCTOS</button>
+            <button class="nav-tab" onclick="switchTab(event, 'tab-categorias')">CATEGORÍAS</button>
+        </div>
+
+        <div id="tab-datos" class="admin-section active">
+            <input type="text" id="conf-nombre" placeholder="Nombre Negocio">
+            <input type="text" id="conf-whatsapp" placeholder="WhatsApp">
+            <input type="number" id="conf-tasa" step="0.01" placeholder="Tasa">
+            <input type="text" id="conf-fb" placeholder="Facebook Link">
+            <input type="text" id="conf-ig" placeholder="Instagram Link">
+            <input type="text" id="conf-tk" placeholder="TikTok Link">
+            <button class="btn-llanero" onclick="guardarConfiguracion()">GUARDAR</button>
+        </div>
+
+        <div id="tab-comidas" class="admin-section" style="display:none;">
+            <input type="text" id="buscar-admin" placeholder="🔍 Buscar para editar..." onkeyup="mostrarMenuAdmin()">
+            <hr style="margin:15px 0;">
+            <input type="hidden" id="edit-index" value="-1">
+            <input type="text" id="plato-nombre" placeholder="Nombre Plato">
+            <select id="plato-categoria"></select>
+            <input type="number" id="plato-precio" placeholder="Precio Bs">
+            <input type="file" id="plato-foto" accept="image/*">
+            <button class="btn-llanero" onclick="guardarPlato()">GUARDAR PRODUCTO</button>
+            <div id="lista-productos-admin" style="margin-top:20px;"></div>
+        </div>
+
+        <div id="tab-categorias" class="admin-section" style="display:none;">
+            <input type="text" id="nueva-cat-nombre" placeholder="Nueva Categoría">
+            <button class="btn-llanero" onclick="agregarCategoria()">AÑADIR</button>
+            <div id="lista-categorias-admin" style="margin-top:20px;"></div>
+        </div>
+    </div>
+
+    <div id="modal-carrito" class="modal">
+        <div class="modal-content">
+            <span style="float:right; cursor:pointer; font-size:40px" onclick="cerrarModal('modal-carrito')">&times;</span>
+            <h2 style="color:var(--naranja)">🛒 TU PEDIDO</h2>
+            <div id="lista-carrito"></div>
+            <div id="total-carrito-area" style="font-weight:bold; font-size:1.5rem; border-top:3px solid var(--soga); padding-top:10px;"></div>
+            <button class="btn-llanero" style="background:#25d366; margin-top:20px;" onclick="enviarWhatsApp()">PEDIR WHATSAPP</button>
+        </div>
+    </div>
+
+    <div id="menu-cliente" class="grid-platos"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

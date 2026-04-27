@@ -1,0 +1,87 @@
+:root { 
+    --oro: #ffb300; 
+    --naranja: #ff6d00;
+    --fondo: #1a0f0d;
+    --texto: #ffffff;
+    --soga: #d7b57c; 
+}
+
+body { 
+    font-family: 'Oswald', sans-serif; 
+    background-color: var(--fondo);
+    background-image: radial-gradient(circle, #2c1a17 0%, #1a0f0d 100%);
+    margin: 0; padding-bottom: 80px; color: var(--texto); 
+    font-size: 1rem; /* TAMAÑO INTERMEDIO */
+}
+
+/* BUSCADORES EQUILIBRADOS */
+.buscador-container {
+    padding: 10px 20px;
+    background: rgba(0,0,0,0.5);
+}
+.buscador-input {
+    background: white !important;
+    border: 3px solid var(--soga) !important;
+    padding: 12px !important;
+    font-size: 1.1rem !important;
+    border-radius: 12px;
+    color: #000 !important;
+}
+
+/* CARTAS DE PRODUCTO */
+.card { 
+    background: #fff; color: #000; border: 4px solid var(--soga); 
+    border-radius: 15px; overflow: hidden; 
+    transition: transform 0.3s;
+}
+.card img { 
+    width: 100%; height: 200px; object-fit: cover; 
+    border-bottom: 4px solid var(--soga);
+    transition: transform 0.5s ease; 
+}
+.card:hover img { transform: scale(1.1); }
+
+.redes-header { margin-top: 10px; display: flex; justify-content: center; gap: 15px; }
+.redes-header a {
+    color: white; font-size: 1.5rem; text-decoration: none;
+    background: rgba(0,0,0,0.3); padding: 8px; border-radius: 50%;
+    width: 40px; height: 40px; display: flex; align-items: center;
+    justify-content: center; border: 2px solid var(--oro);
+}
+
+header { 
+    background: linear-gradient(135deg, var(--naranja), var(--oro));
+    padding: 30px 15px; text-align: center; 
+    border-bottom: 6px double var(--texto);
+}
+header h1 { font-family: 'Special Elite', cursive; font-size: 2.5rem; margin: 0; }
+
+input, select, textarea {
+    border: 3px solid var(--soga) !important;
+    border-radius: 10px; padding: 12px !important;
+    width: 100%; margin: 8px 0; font-size: 1.1rem !important;
+    background: #fff; color: #000; font-weight: bold; box-sizing: border-box;
+}
+
+.btn-llanero { 
+    background: linear-gradient(to right, var(--naranja), var(--oro));
+    color: white; border: none; padding: 15px; font-size: 1.2rem; 
+    font-weight: bold; border-radius: 30px; cursor: pointer; 
+    width: 100%; text-transform: uppercase;
+}
+
+.tabs-cliente { display: flex; overflow-x: auto; background: rgba(0,0,0,0.6); padding: 12px; gap: 10px; position: sticky; top: 0; z-index: 100; }
+.tab-btn { background: transparent; color: var(--oro); border: 2px solid var(--oro); padding: 8px 20px; border-radius: 30px; cursor: pointer; font-size: 0.9rem; white-space: nowrap; }
+.tab-btn.active { background: var(--oro); color: #000; }
+
+.grid-platos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; padding: 20px; }
+.card-body { padding: 15px; text-align: center; }
+
+.modal { display: none; position: fixed; z-index: 2000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); overflow-y: auto; }
+.modal-content { background: #fff; border: 6px solid var(--soga); border-radius: 20px; padding: 30px; color: #000; margin: 20px auto; max-width: 500px; }
+
+#cart-float { position: fixed; bottom: 20px; left: 20px; background: var(--oro); color: #000; padding: 15px; border-radius: 50%; border: 3px solid var(--soga); font-size: 1.8rem; z-index: 500; cursor: pointer; }
+#btn-admin-toggle { position: fixed; bottom: 20px; right: 20px; background: var(--naranja); color: white; padding: 12px 25px; border-radius: 40px; border: 3px solid var(--soga); font-size: 1rem; cursor: pointer; z-index: 500; font-weight: bold; }
+
+.nav-tab { flex: 1; padding: 10px; border: 2px solid var(--soga); background: #333; color: white; cursor: pointer; font-size: 0.9rem; }
+.nav-tab.active { background: var(--oro); color: #000; }
